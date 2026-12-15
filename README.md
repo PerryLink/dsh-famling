@@ -58,6 +58,7 @@ dsh plugin --profile web add dsh-famling
 - 研究原型：无签名/自动更新；DSH 侧栏形态运行在宿主内，独立桌面版见 [Famling 公开仓](https://github.com/PerryLink/famling)。
 - 内容包市场只有离线 UI 与协议，无生产服务器/支付/审核。
 - 已核验的 `dsh.compatibility.dshReleases` 矩阵记录 DSH 0.2.2-rc.5 / 0.2.3-alpha.1 / 0.2.3-alpha.2（离线自检 + 真实宿主验证）；更高版本（含 0.3.x）需重新跑 `verify:dsh --dsh-version` 并完成宿主冒烟后才会进入矩阵。
+- **资产源边界。** 默认只校验仓内 vendored spec 与重建 fixture（`test/fixtures/anim-source/`，复现 0.14.3 `sourceSha256 24130b10…`）；私有 `desktop-games` 只在显式设置 `FAMLING_ANIM_DIR` 或 `FAMLING_REQUIRE_PRIVATE_ANIM=1` 时参与字节交叉校验，陈旧包会响亮报错而不是替换内嵌美术。当前私有源与 0.14.3 不匹配，因此默认不采用；详见 [docs/INDEPENDENT-REBUILD-2026-11-20.md](docs/INDEPENDENT-REBUILD-2026-11-20.md) 与 [test/fixtures/anim-source/README.md](test/fixtures/anim-source/README.md)。
 
 ## 开发与文档
 
