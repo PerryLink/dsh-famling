@@ -362,8 +362,9 @@ export function parseArgs(argv) {
   return options
 }
 
-export function resolveAssetsRoot(option) {
-  const candidates = [option, process.env.FAMLING_ANIM_DIR, DEFAULT_ASSETS_ROOT].filter((value) => typeof value === 'string' && value !== '')
+export function resolveAssetsRoot(option, options = {}) {
+  const allowDefault = options.allowDefault !== false
+  const candidates = [option, process.env.FAMLING_ANIM_DIR, ...(allowDefault ? [DEFAULT_ASSETS_ROOT] : [])].filter((value) => typeof value === 'string' && value !== '')
   for (const candidate of candidates) if (existsSync(join(candidate, 'human', 'manifest.json'))) return resolve(candidate)
   return null
 }
@@ -895,7 +896,14 @@ export async function main(argv = process.argv.slice(2)) {
   // Standalone mode (MB-004): no private art checkout. --check stays a real
   // gate: the committed client.js + lazy chunks must match the vendored
   // semantic spec/LOCK. A missing or tampered spec fails; it never skips.
-  if (options.mode === 'check' && resolveAssetsRoot(options.assetsRoot) === null) {
+  const requirePrivate = process.env.FAMLING_REQUIRE_PRIVATE_ANIM === '1'
+  const checkAssetsRoot = options.mode === 'check' ? resolveAssetsRoot(options.assetsRoot, { allowDefault: requirePrivate }) : null
+  if (options.mode === 'check' && checkAssetsRoot === null) {
+    if (requirePrivate) {
+      console.error('[embed-anims] FAMLING_REQUIRE_PRIVATE_ANIM=1 but no animation asset pack was found')
+      process.exitCode = 1
+      return
+    }
     try {
       const { path, spec } = readAnimationSpec(PLUGIN_ROOT)
       const checked = validateEmbeddedAgainstSpec({ pluginRoot: PLUGIN_ROOT, spec })

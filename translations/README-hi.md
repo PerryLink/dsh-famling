@@ -369,7 +369,7 @@ dsh plugin --profile web add dsh-famling
 - संस्करण सत्यता: `package.json` एकमात्र स्रोत है; `node test/version-truth.test.js --write` package.json से `client.js`/`client.content.js` के `PLUGIN_VERSION` स्थिरांक (zh/en लेबल उनसे व्युत्पन्न), README की "वर्तमान कार्यान्वयन" पंक्ति, LEGAL-NOTICE की "लागू plugin संस्करण" और `locale/*.json` का `meta.version` पुनः-जनरेट करता है, और `npm test` सत्यापित करता है कि सब मेल खाते हैं (सुरक्षा-तल दस्तावेज़ सत्यता सहित)
 - `npm run qa:anims` और फिर ब्राउज़र में `scripts/qa/index.html` खोलें (स्थिर QA, DSH रीस्टार्ट नहीं)
 - Plugin विवरण/आइकन: `locale/zh.json`, `locale/en.json`, `icon.png`
-- यह संस्करण DSH 0.2.2-rc लाइन के `sidebar.footer.action` slot के लिए लिखा गया है (स्थानीय DSH checkout `dsh-v0.2.2-rc.4`); `package.json` का `engines.dsh` `>=0.2.1-rc.5 <0.3.0` और 0.2.2 प्री-रिलीज़ लाइन (`>=0.2.2-0 <0.3.0`) दोनों कवर करता है; slot का वास्तविक render अब भी DSH Web UI में सत्यापित करना होगा।
+- यह संस्करण DSH 0.2.2-rc लाइन में पेश किए गए `sidebar.footer.action` slot के लिए लिखा गया है (मूल स्थानीय DSH checkout `dsh-v0.2.2-rc.4` था); `package.json` का `engines.dsh` वर्तमान में `>=0.2.1-rc.5 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` घोषित करता है; slot का वास्तविक render अब भी DSH Web UI में सत्यापित करना होगा।
 
 ## लाइसेंस
 

@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "canvas": [
+    96,
+    96
+  ],
+  "regions": [
+    {
+      "id": "head",
+      "label": "头",
+      "rect": [
+        34,
+        8,
+        34,
+        38
+      ],
+      "priority": 30
+    },
+    {
+      "id": "tail",
+      "label": "尾/身后",
+      "rect": [
+        58,
+        60,
+        32,
+        24
+      ],
+      "priority": 20
+    },
+    {
+      "id": "body",
+      "label": "身体",
+      "rect": [
+        24,
+        44,
+        48,
+        44
+      ],
+      "priority": 10
+    }
+  ],
+  "gestures": [
+    {
+      "region": "head",
+      "states": [
+        "idle",
+        "idle_blink"
+      ],
+      "gesture": "tap",
+      "event": "pat",
+      "says": [
+        "嗯。",
+        "在忙呢……",
+        "摸头就摸头。",
+        "头别碰，文件在。",
+        "在听。"
+      ]
+    },
+    {
+      "region": "body",
+      "states": [
+        "idle",
+        "idle_blink"
+      ],
+      "gesture": "tap",
+      "event": "stand_wag",
+      "says": [
+        "在忙，稍等。",
+        "别戳。",
+        "有事说事。",
+        "我站直了。",
+        "手放这里就好。"
+      ]
+    },
+    {
+      "region": "tail",
+      "states": [
+        "idle",
+        "idle_blink"
+      ],
+      "gesture": "tap",
+      "event": "chase_tail",
+      "says": [
+        "看什么呢？",
+        "那是尾巴。",
+        "嗯，我在。",
+        "别拽。",
+        "身后没人。"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "pat",
+      "label": "摸头",
+      "event": "pat",
+      "says": [
+        "嗯。",
+        "在忙呢……",
+        "摸头就摸头。",
+        "头别碰，文件在。",
+        "在听。"
+      ]
+    },
+    {
+      "id": "feed",
+      "label": "递纸",
+      "event": "feed",
+      "says": [
+        "谢谢。",
+        "放桌上吧。",
+        "正好要用。",
+        "这张是空白的。",
+        "收到。"
+      ]
+    },
+    {
+      "id": "wave",
+      "label": "挥手",
+      "event": "stand_wag",
+      "says": [
+        "嗯，看到了。",
+        "在。",
+        "去吧。",
+        "回见。",
+        "我在这边。"
+      ]
+    },
+    {
+      "id": "tidy",
+      "label": "整理蝴蝶结",
+      "event": "paw_face",
+      "says": [
+        "领结歪了。",
+        "好了。",
+        "别盯着看。",
+        "这样就行。",
+        "头发有点乱。"
+      ]
+    },
+    {
+      "id": "talk",
+      "label": "聊两句",
+      "event": "talk",
+      "says": [
+        "今天也慢慢来。",
+        "有事说事。",
+        "我在听。",
+        "先做哪件？",
+        "说重点。"
+      ]
+    }
+  ]
+}

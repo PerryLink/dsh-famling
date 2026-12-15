@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "dsh-famling/plugin-manifest",
   "generatedBy": "scripts/plugin-manifest.mjs",
-  "generatedAt": "2026-11-25T11:40:49.622Z",
+  "generatedAt": "2026-12-14T15:44:41.056Z",
   "reproducible": false,
   "sourceDateEpoch": null,
   "package": {
@@ -12,8 +12,8 @@
   },
   "packed": {
     "count": 41,
-    "totalBytes": 1399014,
-    "digest": "d78181294b9b5d6f3d8dcb42000d8e8652f7f12cfabb1e792d19faa434a0392e",
+    "totalBytes": 1400943,
+    "digest": "b987a73d6fbba286511b03c7e573c4ffcd2f85eef9905863e116f76c61214c12",
     "files": [
       {
         "path": "LICENSE",
@@ -32,8 +32,8 @@
       },
       {
         "path": "README.md",
-        "bytes": 6081,
-        "sha256": "4fa3d5b5607d1263f2a620158ca9af1854a4d2f5a84ee4936bafcb7e97f6bb95"
+        "bytes": 6270,
+        "sha256": "1c524915b9980fa388925e8a292c6d76b74d1f358ae4f8554459d64e0f84e87c"
       },
       {
         "path": "client.anims.cat.js",
@@ -97,8 +97,8 @@
       },
       {
         "path": "docs/DSH-COMPATIBILITY.md",
-        "bytes": 7454,
-        "sha256": "7e10433f5210b531dd72cd901fd9d35435726dcc8a35e57db084aee5ef14f9ac"
+        "bytes": 7740,
+        "sha256": "a0133ce5f6934c0d7f09af7de0bbcbf36495f6047d562dcfba67a94df156eb15"
       },
       {
         "path": "docs/DSH-HOST-SMOKE-2026-11-21.md",
@@ -107,8 +107,8 @@
       },
       {
         "path": "docs/INDEPENDENT-REBUILD-2026-11-20.md",
-        "bytes": 11090,
-        "sha256": "5826e0767b1aeaba43e1953cb738115b56327e23743a7f63657687fb0e1aa8b9"
+        "bytes": 11664,
+        "sha256": "c3b34b464de9fe0e5bbe924ca2b79262f8e65e64af4e47d2660399390ae99f30"
       },
       {
         "path": "docs/LEGAL-NOTICE-2026-11-18.md",
@@ -202,8 +202,8 @@
       },
       {
         "path": "index.js",
-        "bytes": 53950,
-        "sha256": "dc1fd1ecad5575b00eb6b486a1859f41ad2ae0c8691e8a86917fa64698945b89"
+        "bytes": 54826,
+        "sha256": "1874376000578cd3b15425c3d6232a6279a18b5f9362b476b601a8a2133e97b6"
       },
       {
         "path": "locale/en.json",
@@ -217,8 +217,8 @@
       },
       {
         "path": "package.json",
-        "bytes": 3589,
-        "sha256": "716183f8758d2da49472a3ec4911d83065e07f7bb895d644d26d32c7f3275f95"
+        "bytes": 3593,
+        "sha256": "9b87a8b4ef2df2fffa312c818de93eb24bd3acc51e0a5859156f9ce3bdf94a85"
       }
     ]
   },

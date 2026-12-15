@@ -112,6 +112,26 @@ test('chat follows the DSH profile default model instead of a frozen literal', a
   assert.equal('reasoningEffort' in env.calls.llm[0], false)
 })
 
+test('bridge rejects an oversized streamed body without a content-length header', async () => {
+  const env = makeContext()
+  apply(env.ctx)
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode('x'.repeat(16 * 1024 + 1)))
+      controller.close()
+    },
+  })
+  const request = new Request('http://localhost' + BRIDGE_PATH, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body,
+    duplex: 'half',
+  })
+  const res = await env.route().fetch(request)
+  assert.equal(res.status, 413)
+  assert.equal((await res.json()).code, 'E_INPUT')
+})
+
 const PERSONA_MARKERS = { human: '汀岚', cat: '布偶猫', dog: '金毛' }
 const PERSONA_TRAITS = { human: '工作搭子', cat: '懒散', dog: '友善' }
 const SAFETY_BOUNDARY = '不要声称自己是真人、官方或专业顾问；不要诱导依赖、恋爱、付费或未成年人情感关系；不输出违法、隐私或冒充内容。'

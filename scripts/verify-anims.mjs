@@ -38,7 +38,7 @@
  *   node scripts/verify-anims.mjs --no-assets # skip only the private byte-level cross-check
  */
 import { createHash } from 'node:crypto'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
@@ -620,16 +620,33 @@ export function verifyClient(options = {}) {
   }
 
   const assetsRootOption = Object.prototype.hasOwnProperty.call(options, 'assetsRoot') ? options.assetsRoot : undefined
-  const assetsRoot = assetsRootOption === null ? null : resolveAssetsRoot(assetsRootOption)
+  const requirePrivate = process.env.FAMLING_REQUIRE_PRIVATE_ANIM === '1'
+  let assetsRoot
+  if (assetsRootOption === null) assetsRoot = null
+  else if (assetsRootOption !== undefined) assetsRoot = resolveAssetsRoot(assetsRootOption)
+  else if (process.env.FAMLING_ANIM_DIR) assetsRoot = resolveAssetsRoot(undefined, { allowDefault: false })
+  else if (requirePrivate) assetsRoot = resolveAssetsRoot(undefined)
+  else assetsRoot = null
+  if (assetsRoot === null && assetsRootOption !== null && requirePrivate) {
+    errors.push('FAMLING_REQUIRE_PRIVATE_ANIM=1 but no animation asset pack was found')
+  }
+  if (assetsRoot === null && assetsRootOption !== undefined && assetsRootOption !== null && assetsRootOption !== false) {
+    errors.push('private animation asset pack was requested but not found: ' + String(assetsRootOption))
+  }
+  if (assetsRoot === null && assetsRootOption === undefined && !process.env.FAMLING_ANIM_DIR && !requirePrivate
+    && existsSync(join(DEFAULT_ASSETS_ROOT, 'human', 'manifest.json'))) {
+    warnings.push('private animation assets exist at ' + DEFAULT_ASSETS_ROOT + ' but are not verified by default; set FAMLING_ANIM_DIR or FAMLING_REQUIRE_PRIVATE_ANIM=1 to opt in')
+  }
   if (assetsRoot === null) {
     stats.privateAssets = 'absent (vendored spec is the verification source)'
   } else {
     try {
-      const fresh = buildAnimationData(assetsRoot, { optimize: true })
+      const charactersRoot = Object.prototype.hasOwnProperty.call(options, 'charactersRoot') ? options.charactersRoot : undefined
+      const fresh = buildAnimationData(assetsRoot, { optimize: true, ...(charactersRoot === undefined ? {} : { charactersRoot }) })
       const embeddedHash = extractSourceSha256(source)
-      if (embeddedHash !== fresh.sourceSha256) errors.push('embedded source-sha256 is stale (embedded ' + embeddedHash + ', assets ' + fresh.sourceSha256 + ')')
-      if (JSON.stringify(ANIMS) !== JSON.stringify(fresh.anims)) errors.push('embedded ANIMS table differs from the current asset pack (clips/regions/actions)')
-      if (JSON.stringify(SPRITES) !== JSON.stringify(fresh.sprites)) errors.push('embedded SPRITES differ from the current asset pack')
+      if (embeddedHash !== fresh.sourceSha256) errors.push('private asset pack at ' + assetsRoot + ' is stale relative to the committed embedded art (embedded ' + embeddedHash + ', assets ' + fresh.sourceSha256 + '); sync the pack or unset FAMLING_ANIM_DIR/FAMLING_REQUIRE_PRIVATE_ANIM')
+      if (JSON.stringify(ANIMS) !== JSON.stringify(fresh.anims)) errors.push('private asset pack at ' + assetsRoot + ' differs from the embedded ANIMS table (clips/regions/actions)')
+      if (JSON.stringify(SPRITES) !== JSON.stringify(fresh.sprites)) errors.push('private asset pack at ' + assetsRoot + ' differs from the embedded SPRITES')
       stats.assetsRoot = assetsRoot
     } catch (error) {
       errors.push('asset cross-check failed: ' + error.message)

@@ -369,7 +369,7 @@ Este plugin pode ser reconstruído, testado e verificado em um checkout independ
 - Verdade de versão: `package.json` é a fonte única; `node test/version-truth.test.js --write` regenera as constantes `PLUGIN_VERSION` de `client.js`/`client.content.js` (os rótulos zh/en derivam dela), a linha "implementação atual" do README, a "versão aplicável do plugin" do LEGAL-NOTICE e o `meta.version` de `locale/*.json` a partir do package.json, e `npm test` verifica que tudo bate (incluindo a verdade do documento do piso de segurança)
 - `npm run qa:anims` e depois abrir `scripts/qa/index.html` no navegador (QA estática, sem reiniciar o DSH)
 - Detalhe/ícone do plugin: `locale/zh.json`, `locale/en.json`, `icon.png`
-- Esta versão é escrita para o slot `sidebar.footer.action` da linha DSH 0.2.2-rc (o checkout local do DSH é `dsh-v0.2.2-rc.4`); o `engines.dsh` do `package.json` cobre tanto `>=0.2.1-rc.5 <0.3.0` como a linha de pré-lançamento 0.2.2 (`>=0.2.2-0 <0.3.0`); o render real do slot ainda precisa ser verificado na UI web do DSH.
+- Esta versão é escrita para o slot `sidebar.footer.action` introduzido na linha DSH 0.2.2-rc (o checkout local original do DSH era `dsh-v0.2.2-rc.4`); o `engines.dsh` do `package.json` declara atualmente `>=0.2.1-rc.5 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`; o render real do slot ainda precisa ser verificado na UI web do DSH.
 
 ## Licença
 

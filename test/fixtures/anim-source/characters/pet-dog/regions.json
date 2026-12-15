@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "canvas": [
+    96,
+    96
+  ],
+  "regions": [
+    {
+      "id": "head",
+      "label": "头",
+      "rect": [
+        30,
+        12,
+        40,
+        38
+      ],
+      "priority": 30
+    },
+    {
+      "id": "tail",
+      "label": "尾巴",
+      "rect": [
+        70,
+        50,
+        26,
+        34
+      ],
+      "priority": 20
+    },
+    {
+      "id": "body",
+      "label": "身体",
+      "rect": [
+        20,
+        48,
+        58,
+        40
+      ],
+      "priority": 10
+    }
+  ],
+  "gestures": [
+    {
+      "region": "head",
+      "states": [
+        "idle",
+        "idle_blink"
+      ],
+      "gesture": "tap",
+      "event": "pat",
+      "says": [
+        "好舒服！",
+        "再摸一下！",
+        "尾巴停不下来。",
+        "手别走。",
+        "（把头顶进你手心）"
+      ]
+    },
+    {
+      "region": "body",
+      "states": [
+        "idle",
+        "idle_blink"
+      ],
+      "gesture": "tap",
+      "event": "stand_wag",
+      "says": [
+        "痒！",
+        "哈哈，别挠！",
+        "再来！",
+        "我站起来了。",
+        "（甩了甩毛）"
+      ]
+    },
+    {
+      "region": "tail",
+      "states": [
+        "idle",
+        "idle_blink"
+      ],
+      "gesture": "tap",
+      "event": "chase_tail",
+      "says": [
+        "追到尾巴啦！",
+        "球球？尾巴？",
+        "转晕了……",
+        "尾巴先动的手。",
+        "（绕了一圈坐下）"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "pat",
+      "label": "摸头",
+      "event": "pat",
+      "says": [
+        "好舒服！",
+        "再摸一下！",
+        "尾巴停不下来。",
+        "手别走。",
+        "（把头顶进你手心）"
+      ]
+    },
+    {
+      "id": "fetch",
+      "label": "丢球 / 捡球",
+      "event": "ball_throw",
+      "followUpEvent": "ball_chase",
+      "followUpMs": 500,
+      "says": [
+        "球球！",
+        "扔远一点！",
+        "捡回来给你！",
+        "看见了，在椅子那边。",
+        "再丢一次？"
+      ]
+    },
+    {
+      "id": "retrieve",
+      "label": "捡球",
+      "event": "ball_chase",
+      "says": [
+        "我去捡！",
+        "球呢？",
+        "找到了！",
+        "等一下。",
+        "就在那边。"
+      ]
+    },
+    {
+      "id": "tail",
+      "label": "追尾巴",
+      "event": "chase_tail",
+      "says": [
+        "追到尾巴啦！",
+        "球球？尾巴？",
+        "转晕了……",
+        "尾巴先动的手。",
+        "（绕了一圈坐下）"
+      ]
+    },
+    {
+      "id": "run",
+      "label": "跑一跑",
+      "event": "run",
+      "says": [
+        "跑起来！",
+        "跟上！",
+        "风好大！",
+        "等等我。",
+        "再跑一圈就回来。"
+      ]
+    }
+  ]
+}

@@ -19,10 +19,9 @@
  *
  * The engines comparator is a minimal SemVer implementation: comparator sets
  * separated by ||, operators >= > <= < =, plus ^ and ~, with prerelease ordering
- * and the node-semver rule that a prerelease target version must match a
- * comparator carrying a prerelease on the same major.minor.patch tuple. When
- * engines.dsh is present the DSH docs state it alone decides (peer dependencies
- * are then ignored) and prerelease versions take part in matching.
+ * and the DSH host's includePrerelease semantics: prerelease versions take
+ * part in matching without requiring a comparator on the same tuple. engines.dsh
+ * alone decides when present (peer dependencies are then ignored).
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
@@ -194,13 +193,7 @@ function comparatorAccepts(target, comparator) {
 /** One comparator set test, including the node-semver prerelease rule. */
 function comparatorSetAccepts(target, comparators) {
   for (const comparator of comparators) if (!comparatorAccepts(target, comparator)) return false
-  if (target.prerelease.length === 0) return true
-  const tuple = target.major + '.' + target.minor + '.' + target.patch
-  for (const comparator of comparators) {
-    const candidate = comparator.version
-    if (candidate.prerelease.length > 0 && candidate.major + '.' + candidate.minor + '.' + candidate.patch === tuple) return true
-  }
-  return false
+  return true
 }
 
 /**

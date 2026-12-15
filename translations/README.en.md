@@ -366,7 +366,7 @@ This plugin can be rebuilt, tested and verified in a standalone checkout **witho
 - Version truth: `package.json` is the single source; `node test/version-truth.test.js --write` regenerates the `PLUGIN_VERSION` constants of `client.js`/`client.content.js` (the zh/en labels derive from it), the README "current implementation" line, the LEGAL-NOTICE "applicable plugin version" and the `meta.version` of `locale/*.json` from package.json, and `npm test` verifies they all agree (including the safety-floor document truth)
 - `npm run qa:anims`, then open `scripts/qa/index.html` in a browser (static QA, no DSH restart)
 - Plugin detail/icon: `locale/zh.json`, `locale/en.json`, `icon.png`
-- This version is written for the `sidebar.footer.action` slot of the DSH 0.2.2-rc line (the local DSH checkout is `dsh-v0.2.2-rc.4`); `package.json`'s `engines.dsh` covers both `>=0.2.1-rc.5 <0.3.0` and the 0.2.2 pre-release line (`>=0.2.2-0 <0.3.0`); actual rendering of the slot still has to be verified in the DSH Web UI.
+- This version is written for the `sidebar.footer.action` slot introduced on the DSH 0.2.2-rc line (the original local DSH checkout was `dsh-v0.2.2-rc.4`); `package.json`'s `engines.dsh` currently declares `>=0.2.1-rc.5 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`; actual rendering of the slot still has to be verified in the DSH Web UI.
 
 ## Licence
 

@@ -4,7 +4,7 @@
   <a href="https://www.npmjs.com/package/dsh-famling"><img alt="npm" src="https://img.shields.io/npm/v/dsh-famling?label=npm" /></a>
   <a href="https://github.com/PerryLink/dsh-famling/actions/workflows/plugin-gates.yml"><img alt="gates" src="https://github.com/PerryLink/dsh-famling/actions/workflows/plugin-gates.yml/badge.svg" /></a>
   <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue" /></a>
-  <a href="docs/DSH-COMPATIBILITY.md"><img alt="DSH" src="https://img.shields.io/badge/DSH-0.2.1--rc.5%20..%200.2.3--alpha.x-2f6f6a" /></a>
+  <a href="docs/DSH-COMPATIBILITY.md"><img alt="DSH" src="https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.5%20%3C0.4.0-2f6f6a" /></a>
 </p>
 
 > **研究原型。** 汀岚 / 布偶猫 / 金毛三套 96×96 像素动画，默认零常驻按钮，右键或 Shift+F10 打开菜单。
@@ -16,7 +16,7 @@
 dsh plugin --profile web add dsh-famling
 ```
 
-在 DSH 侧栏账号区下方显示 72px 桌宠。兼容 DSH `>=0.2.1-rc.5 <0.3.0` 的 0.2.x 线；逐版本兼容矩阵见 [docs/DSH-COMPATIBILITY.md](docs/DSH-COMPATIBILITY.md)。
+在 DSH 侧栏账号区下方显示 72px 桌宠。声明的兼容范围（`package.json#engines.dsh`）为 `>=0.2.1-rc.5 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0`；已核验的逐版本兼容矩阵见 [docs/DSH-COMPATIBILITY.md](docs/DSH-COMPATIBILITY.md)。
 
 ## 使用
 
@@ -57,12 +57,12 @@ dsh plugin --profile web add dsh-famling
 
 - 研究原型：无签名/自动更新；DSH 侧栏形态运行在宿主内，独立桌面版见 [Famling 公开仓](https://github.com/PerryLink/famling)。
 - 内容包市场只有离线 UI 与协议，无生产服务器/支付/审核。
-- 兼容矩阵按 DSH 0.2.3-alpha.2 的离线自检 + 真实宿主验证维护；更高版本需重新跑 `verify:dsh --dsh-version`。
+- 已核验的 `dsh.compatibility.dshReleases` 矩阵记录 DSH 0.2.2-rc.5 / 0.2.3-alpha.1 / 0.2.3-alpha.2（离线自检 + 真实宿主验证）；更高版本（含 0.3.x）需重新跑 `verify:dsh --dsh-version` 并完成宿主冒烟后才会进入矩阵。
 
 ## 开发与文档
 
 ```sh
-npm test               # 380 tests, 0 fail (12 pre-existing skips)
+npm test               # 381 tests, 0 fail
 npm run check:fast     # 静态 + verify:dsh + 全量单测
 npm run check:release  # fast + 动画校验 + 打包 + 清单 + 发布不变量
 node scripts/verify-dsh.mjs --dsh-version 0.2.3-alpha.2

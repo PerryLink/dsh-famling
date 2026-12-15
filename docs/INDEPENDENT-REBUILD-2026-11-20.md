@@ -78,16 +78,25 @@ hard error - never a skip.
   `[embed-anims] standalone spec mode: ... (no skip)` and validates the
   committed `client.js` + 3 chunks against the spec (source digest, chunk
   hashes, frame hashes, clip/region contract).
-- With the private checkout present: it still regenerates from the art source
-  and additionally fails if the committed spec is stale (`run npm run
-  embed:anims`), so the vendored lock cannot drift from the artifacts.
-- `node scripts/verify-anims.mjs` always validates the vendored spec. When the
-  private checkout is absent it prints `private assets: absent (vendored spec
-  is the verification source)` instead of a skip warning.
+- Private-asset cross-checks are opt-in: pass `--src DIR`, set
+  `FAMLING_ANIM_DIR`, or set `FAMLING_REQUIRE_PRIVATE_ANIM=1` to use the sibling
+  `desktop-games` checkout. By default both gates validate the committed
+  artifacts against the vendored spec only; a stale opt-in pack is reported
+  explicitly (`private asset pack at ... is stale relative to the committed
+  embedded art`).
+- The package-local fixture `test/fixtures/anim-source` carries the
+  reconstructed 212-frame 0.14.3 source pack (sorted 12-clip manifests, source
+  PNGs, and three regions.json files) and reproduces source digest
+  `24130b10c82346fb5efdd88153bd6458567d143cfd3bb51458827cb90da33b71`, so the
+  byte-level art cross-check runs in the plugin-only checkout too.
+- `node scripts/verify-anims.mjs` always validates the vendored spec. Without
+  an opt-in pack it prints `private assets: absent (vendored spec is the
+  verification source)` instead of a skip warning.
 - `scripts/gen-content-constants.mjs --check` already had a static fallback
   (`static block check ok`) for a plugin-only checkout; unchanged.
 - The 2 former private-asset tests in `test/client-static.test.js` now run
-  against the vendored spec when the private checkout is absent.
+  against the package-local reconstructed fixture and the vendored spec, never
+  against a stale sibling checkout by default.
 
 ### 2.4 `scripts/clean-checkout.mjs` (clean-checkout rebuild gate)
 

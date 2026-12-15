@@ -20,7 +20,7 @@ import { compareSemver, satisfiesEngine } from '../scripts/verify-dsh.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SCRIPT = join(ROOT, 'scripts', 'verify-dsh.mjs')
-const MERGED_ENGINE_RANGE = '>=0.2.1-rc.5 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0'
+const MERGED_ENGINE_RANGE = '>=0.2.1-rc.5 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0'
 
 function runVerify(args) {
   return spawnSync(process.execPath, [SCRIPT, ...args], { cwd: ROOT, encoding: 'utf8', timeout: 120000 })
@@ -117,13 +117,14 @@ test('--dsh-version accepts every declared compatible release and the 0.2.x fina
 test('0.2.3-alpha.2 is accepted by the merged engines range (DSH prerelease semantics)', function () {
   assert.equal(satisfiesEngine('0.2.3-alpha.2', MERGED_ENGINE_RANGE), true)
   assert.equal(satisfiesEngine('0.2.3-alpha.2', '>=0.2.3-0 <0.3.0-0'), true)
-  assert.equal(satisfiesEngine('0.3.0-alpha.1', MERGED_ENGINE_RANGE), false)
-  assert.equal(satisfiesEngine('0.3.0', MERGED_ENGINE_RANGE), false)
+  assert.equal(satisfiesEngine('0.3.0-alpha.1', MERGED_ENGINE_RANGE), true)
+  assert.equal(satisfiesEngine('0.3.0-rc.2', MERGED_ENGINE_RANGE), true)
+  assert.equal(satisfiesEngine('0.3.0', MERGED_ENGINE_RANGE), true)
   assert.equal(satisfiesEngine('0.2.1-rc.4', MERGED_ENGINE_RANGE), false)
 })
 
 test('--dsh-version outside engines.dsh fails the engine-range check', function () {
-  for (const version of ['0.3.0', '0.2.1-rc.4', '1.0.0']) {
+  for (const version of ['0.4.0', '0.2.1-rc.4', '1.0.0']) {
     const { status, report } = jsonReport(['--dsh-version', version])
     assert.equal(status, 1, version + ' should fail')
     assert.equal(report.ok, false)
@@ -236,4 +237,3 @@ test('the human output reports the target and a final ok line', function () {
   assert.match(String(result.stdout), /\[verify-dsh\] target: /)
   assert.match(String(result.stdout), /\[verify-dsh\] ok \(\d+ checks\)/)
 })
-

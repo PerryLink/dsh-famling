@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-import { CHARACTERS, CHUNK_NAMES, PLUGIN_ROOT, chunkPath, decodePng, loadRegionConfig, resolveAssetsRoot, resolveCharactersRoot } from '../scripts/embed-anims.mjs'
+import { CHARACTERS, CHUNK_NAMES, PLUGIN_ROOT, chunkPath, decodePng, loadRegionConfig } from '../scripts/embed-anims.mjs'
 import { readAnimationSpec, validateEmbeddedAgainstSpec } from '../scripts/anim-spec.mjs'
 import { FIRST_SCREEN_BUDGET_BYTES, loadChunkModule, loadClientData, verifyClient } from '../scripts/verify-anims.mjs'
 import { AUDIT_BASELINE_BYTES } from '../scripts/measure-bundle.mjs'
@@ -17,6 +17,9 @@ const behaviorChunkPath = join(PLUGIN_ROOT, 'client.behavior.js')
 const behaviorSource = readFileSync(behaviorChunkPath, 'utf8')
 const statusChunkPath = join(PLUGIN_ROOT, 'client.status.js')
 const statusSource = readFileSync(statusChunkPath, 'utf8')
+const FIXTURE_SOURCE_ROOT = join(PLUGIN_ROOT, 'test', 'fixtures', 'anim-source')
+const FIXTURE_ANIM_ROOT = join(FIXTURE_SOURCE_ROOT, 'anim')
+const FIXTURE_CHARACTERS_ROOT = join(FIXTURE_SOURCE_ROOT, 'characters')
 const clientData = loadClientData(clientSource)
 
 // Release pin follows package.json (the single version truth): version-truth
@@ -169,17 +172,11 @@ test('cat and human menus have no ball actions; dog fetch chains ball_throw -> b
   assert.ok(dog.some((action) => action.event === 'ball_chase'), 'dog: exposes a retrieve/ball_chase action')
 })
 
-test('embedded regions and actions match the private regions.json or the vendored spec', () => {
-  // Cross-repo byte cross-check when the private checkout exists; the vendored
-  // spec is the standalone source of truth (MB-004: no private repo needed).
-  const charactersRoot = resolveCharactersRoot(null)
-  if (charactersRoot) {
-    for (const kind of CHARACTERS) {
-      const source = loadRegionConfig(charactersRoot, kind)
-      assert.deepEqual(clientData.ANIMS[kind].regions, source, kind + ': embedded regions equal the source document')
-      assert.deepEqual(clientData.ANIMS[kind].actions, source.actions, kind + ': embedded actions equal the source document')
-    }
-    return
+test('embedded regions and actions match the package-local source fixture and the vendored spec', () => {
+  for (const kind of CHARACTERS) {
+    const source = loadRegionConfig(FIXTURE_CHARACTERS_ROOT, kind)
+    assert.deepEqual(clientData.ANIMS[kind].regions, source, kind + ': embedded regions equal the source document')
+    assert.deepEqual(clientData.ANIMS[kind].actions, source.actions, kind + ': embedded actions equal the source document')
   }
   const { spec } = readAnimationSpec(PLUGIN_ROOT)
   for (const kind of CHARACTERS) {
@@ -240,17 +237,14 @@ test('chat payload carries the active character with a human fallback', () => {
   assert.ok(clientSource.includes("op: 'chat', text, character: chatCharacter(characterRef.current)"), 'chat request carries the live character')
 })
 
-test('embedded animation data is current against the private asset pack or the vendored spec', () => {
-  const assetsRoot = resolveAssetsRoot(null)
-  if (assetsRoot) {
-    const result = verifyClient({ assetsRoot })
-    assert.equal(result.ok, true, result.errors.join('; '))
-    return
-  }
-  const { spec } = readAnimationSpec(PLUGIN_ROOT)
-  const result = validateEmbeddedAgainstSpec({ pluginRoot: PLUGIN_ROOT, spec })
+test('embedded animation data matches the package-local reconstructed source fixture', () => {
+  const result = verifyClient({ assetsRoot: FIXTURE_ANIM_ROOT, charactersRoot: FIXTURE_CHARACTERS_ROOT })
   assert.equal(result.ok, true, result.errors.join('; '))
-  assert.equal(result.stats.frames, 212, 'vendored spec validates all 212 embedded frames without the private checkout')
+  assert.equal(result.stats.spec?.sourceSha256, '24130b10c82346fb5efdd88153bd6458567d143cfd3bb51458827cb90da33b71', 'fixture reproduces the 0.14.3 source digest')
+  assert.equal(result.stats.totalFrames, 212, 'fixture reproduces all 212 source frames')
+  const { spec } = readAnimationSpec(PLUGIN_ROOT)
+  const specResult = validateEmbeddedAgainstSpec({ pluginRoot: PLUGIN_ROOT, spec })
+  assert.equal(specResult.ok, true, specResult.errors.join('; '))
 })
 
 test('first-screen client.js carries no sprite payload and meets the lazy budget', () => {

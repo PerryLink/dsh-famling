@@ -991,12 +991,40 @@ async function chatWithDsh(host, input, config, character) {
   }
 }
 
+/** Read a UTF-8 request body with a hard byte ceiling while streaming. */
+async function readLimitedText(request, limit) {
+  const body = request.body
+  if (body && typeof body.getReader === 'function') {
+    const reader = body.getReader()
+    const chunks = []
+    let total = 0
+    try {
+      for (;;) {
+        const { done, value } = await reader.read()
+        if (done) break
+        const chunk = value instanceof Uint8Array ? value : new Uint8Array(value)
+        total += chunk.byteLength
+        if (total > limit) {
+          try { await reader.cancel() } catch { /* best effort */ }
+          return null
+        }
+        chunks.push(Buffer.from(chunk))
+      }
+    } finally {
+      reader.releaseLock?.()
+    }
+    return Buffer.concat(chunks).toString('utf8')
+  }
+  const text = await request.text()
+  return Buffer.byteLength(text, 'utf8') > limit ? null : text
+}
+
 async function handleBridge(ctx, request, config) {
   if (request.method !== 'POST') return error('E_METHOD', 'POST required.', 405)
   const declaredLength = Number(request.headers?.get?.('content-length'))
   if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) return error('E_INPUT', 'Request is too large.', 413)
-  const text = await request.text()
-  if (Buffer.byteLength(text, 'utf8') > MAX_BODY_BYTES) return error('E_INPUT', 'Request is too large.', 413)
+  const text = await readLimitedText(request, MAX_BODY_BYTES)
+  if (text === null) return error('E_INPUT', 'Request is too large.', 413)
   let payload
   try { payload = JSON.parse(text) } catch { return error('E_INPUT', 'Invalid JSON.') }
   if (!payload || !WIRE_VERSIONS.includes(payload.v) || typeof payload.op !== 'string') return error('E_INPUT', 'Invalid bridge request.')
