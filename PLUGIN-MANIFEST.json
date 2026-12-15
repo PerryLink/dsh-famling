@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "dsh-famling/plugin-manifest",
   "generatedBy": "scripts/plugin-manifest.mjs",
-  "generatedAt": "2026-12-14T15:44:41.056Z",
+  "generatedAt": "2026-12-15T11:38:20.615Z",
   "reproducible": false,
   "sourceDateEpoch": null,
   "package": {
@@ -12,8 +12,8 @@
   },
   "packed": {
     "count": 41,
-    "totalBytes": 1400943,
-    "digest": "b987a73d6fbba286511b03c7e573c4ffcd2f85eef9905863e116f76c61214c12",
+    "totalBytes": 1401515,
+    "digest": "7c34ee430decf7ea185766195ad1b3f24414ca227f6e5ae48ad21177be36cea8",
     "files": [
       {
         "path": "LICENSE",
@@ -32,8 +32,8 @@
       },
       {
         "path": "README.md",
-        "bytes": 6270,
-        "sha256": "1c524915b9980fa388925e8a292c6d76b74d1f358ae4f8554459d64e0f84e87c"
+        "bytes": 6842,
+        "sha256": "300782a286d8acbb93643cf6a3add737c0e0cf45f3632d20780eaecfd4a76b2b"
       },
       {
         "path": "client.anims.cat.js",
