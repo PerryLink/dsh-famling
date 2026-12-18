@@ -19,11 +19,11 @@
 
 | DSH 版本 | 状态 | 验证方式 |
 |---|---|---|
-| `0.2.2-rc.5` | `compatible` | 该版本区间内 + 宿主冒烟/契约门 |
 | `0.2.3-alpha.1` | `compatible` | 该版本区间内 + 离线自检 |
 | `0.2.3-alpha.2` | `compatible` | 该版本区间内 + 离线自检 |
+| `0.3.0-rc.4` | `compatible` | 该版本区间内 + 离线自检（`--dsh-version 0.3.0-rc.4` 全项通过）；真实宿主浏览器冒烟最近一次记录为 `0.2.2-rc.4` |
 
-> 0.3.x 目前只进入 `engines.dsh` 的声明范围，尚未在 `dsh.compatibility.dshReleases` 三版矩阵中标记为 `compatible`；按第 3 节实际运行 `verify-dsh --dsh-version` 并完成宿主冒烟后再加入，不要猜测。
+> `0.2.2-rc.5` 按「只保留最新三版」规则移出矩阵（其宿主冒烟记录保留在 `test/dsh-host-smoke.evidence.json` 与 `docs/DSH-HOST-SMOKE-2026-11-21.md`）。`0.3.0-rc.4` 行基于 2026-12-18 的离线契约门；本轮环境没有 Linux Chromium，未重跑真实浏览器冒烟，因此不声称 rc.4 已完成宿主浏览器端到端验证。
 
 维护约定：
 
@@ -37,7 +37,7 @@
 
 ```text
 node scripts/verify-dsh.mjs                       # 校验当前包
-node scripts/verify-dsh.mjs --dsh-version 0.2.3-alpha.2
+node scripts/verify-dsh.mjs --dsh-version 0.3.0-rc.4
 node scripts/verify-dsh.mjs --json                # 机器可读
 node scripts/verify-dsh.mjs --root <另一个包副本目录>
 ```
