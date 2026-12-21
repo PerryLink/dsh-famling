@@ -1,3 +1,5 @@
+> **许可证商业隔离警示（PolyForm-Noncommercial 1.0.0）** — 本仓库采用非商业许可，严禁纳入任何商业或企业级元套件（perrylink-dsh-suite、dsh-next-suite、dsh-os-suite、dsh-enterprise-reference）。
+
 # dsh-famling — DSH 侧栏的像素桌宠
 
 <p align="center">
