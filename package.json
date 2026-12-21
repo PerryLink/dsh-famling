@@ -28,7 +28,7 @@
     "release:check": "npm test && npm run check && npm run verify && npm run verify:package && npm run lint && npm run typecheck && npm run verify:dsh",
     "prepack": "node scripts/check-package.mjs --prepack"
   },
-  "description": "Famling mini pet in the DSH sidebar footer: Tinglan / Ragdoll cat / Golden Retriever pixel animations with a minimal zero-button UI, a right-click / Shift+F10 hierarchical menu, region-aware interactions, chat personas, a role-as-theme content center (roles / customize / packs / market), a unified settings popup with low-disturb controls (quiet hours / reduce-motion / temporary hide), and a reserved v3 third-party content-pack contract with a mandatory research-only usage declaration.",
+  "description": "Famling sidebar mini pet for DSH: pixel animations (Tinglan/cat/dog), zero-button UI, context menu, chat personas, role content center, low-disturb settings, and third-party pack contract (research-only usage declaration).",
   "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {
     "type": "git",
@@ -97,6 +97,6 @@
   },
   "engines": {
     "node": ">=24.9.0 <25",
-    "dsh": ">=0.3.0-rc.4 <0.4.0"
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
   }
 }
