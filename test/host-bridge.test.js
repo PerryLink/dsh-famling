@@ -437,7 +437,7 @@ test('hello negotiates the bridge wire revision and the content-extension v3 con
   const res = await post(env.route(), {
     v: 2, op: 'hello',
     clientVersion: PLUGIN_VERSION, wireVersion: 2, contentExtension: CONTENT_EXTENSION_VERSION,
-    hostVersion: '0.2.2-rc.4', hostCommit: 'abc123',
+    hostVersion: '0.3.0-rc.4', hostCommit: 'abc123',
   })
   assert.equal(res.status, 200)
   const body = await res.json()
@@ -451,10 +451,10 @@ test('hello negotiates the bridge wire revision and the content-extension v3 con
   assert.equal(body.contract.contentExtension, CONTENT_EXTENSION_VERSION, 'the handshake reports content-extension v3')
   assert.equal(body.contract.contentExtension, CONTENT_EXTENSION_POINTS.version)
   assert.equal(body.contract.contentExtensionSchema, CONTENT_PACK_SCHEMA_VERSION)
-  assert.equal(body.host.version, '0.2.2-rc.4')
+  assert.equal(body.host.version, '0.3.0-rc.4')
   assert.equal(body.host.commit, 'abc123')
   assert.equal(body.host.source, 'client-boot')
-  assert.match(body.host.engines, /0\.2\.2/)
+  assert.match(body.host.engines, /0\.3\.0-rc\.4/)
   assert.equal(body.client.version, PLUGIN_VERSION)
   assert.equal(body.compatible, true)
   assert.equal(body.versionMismatch, false)

@@ -103,8 +103,8 @@ test('--json report has the documented shape', function () {
   assert.equal(report.ok, report.checks.every(function (check) { return check.ok }))
 })
 
-test('--dsh-version accepts every declared compatible release and the 0.2.x finals', function () {
-  for (const version of ['0.2.2-rc.5', '0.2.3-alpha.1', '0.2.3-alpha.2', '0.2.2', '0.2.3']) {
+test('--dsh-version accepts the declared compatible release and the 0.3.x finals', function () {
+  for (const version of ['0.3.0-rc.4', '0.3.0']) {
     const { status, report } = jsonReport(['--dsh-version', version])
     assert.equal(status, 0, version + ' should pass: ' + JSON.stringify(failingIds(report)))
     assert.equal(report.dshVersion, version)

@@ -395,8 +395,9 @@ export function validatePatch(root, pkg) {
   const parsed = parsePatchInsert(text)
   const checks = [checkRecord('patch-file', parsed.error === null, parsed.error === null ? patch + ' parses (' + parsed.entries.length + ' insert row(s))' : patch + ': ' + parsed.error)]
   const first = parsed.entries[0]
-  const firstOk = first !== undefined && first.id === pkg.name && first.name === pkg.name
-  checks.push(checkRecord('patch-insert', firstOk, firstOk ? 'insert[0] id/name == ' + JSON.stringify(pkg.name) : 'insert[0] is ' + JSON.stringify(first) + ', expected id/name ' + JSON.stringify(pkg.name)))
+  const expectedId = 'perrylink-' + pkg.name.replace(/^dsh-/, '')
+  const firstOk = first !== undefined && first.id === expectedId && first.name === pkg.name
+  checks.push(checkRecord('patch-insert', firstOk, firstOk ? 'insert[0] id/name == ' + JSON.stringify(expectedId) + '/' + JSON.stringify(pkg.name) : 'insert[0] is ' + JSON.stringify(first) + ', expected id/name ' + JSON.stringify(expectedId) + '/' + JSON.stringify(pkg.name)))
   return checks
 }
 

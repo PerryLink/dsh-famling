@@ -28,7 +28,7 @@ dsh plugin --profile web add dsh-famling
 - 设置：低打扰安静时段、减少动态、暂时隐藏、四层缩放、TTS/ASR、数据导出与删除、TTS/ASR 同意。
 - 「一起工作」25/50 分钟专注模式：只暂停自动气泡/自动微动作，不拦显式互动；结束一句本地气泡，无系统通知、无历史、无连续天数。
 
-## 当前实现（0.14.4）
+## 当前实现（0.14.5）
 
 - **DSH 兼容自检**：`npm run verify:dsh` 离线校验清单/patch/客户端产物/兼容矩阵/资源/路径卫生（28 项）；`engines.dsh` 是安装闸门，`dsh.compatibility.dshReleases` 是第三方 Store 展示字段。
 - **分层门禁**：`npm run check:fast`（静态 + 全量单测）与 `npm run check:release`（fast + 动画/打包/清单/发布不变量）；`prepublishOnly` 跑发布不变量。
@@ -61,7 +61,7 @@ dsh plugin --profile web add dsh-famling
 
 - 研究原型：无签名/自动更新；DSH 侧栏形态运行在宿主内，独立桌面版见 [Famling 公开仓](https://github.com/PerryLink/famling)。
 - 内容包市场只有离线 UI 与协议，无生产服务器/支付/审核。
-- 已核验的 `dsh.compatibility.dshReleases` 矩阵记录 DSH 0.2.3-alpha.1 / 0.2.3-alpha.2 / 0.3.0-rc.4（0.2.2-rc.5 按「只保留最新三版」规则移出；rc.4 行基于该版本区间内 + 离线自检，真实宿主冒烟最近一次为 0.2.2-rc.4）；更高版本需重新跑 `verify:dsh --dsh-version` 并完成宿主冒烟后才会进入矩阵。
+- 已核验的 `dsh.compatibility.dshReleases` 矩阵当前记录 DSH 0.3.0-rc.4（`engines.dsh` 已收紧为 `>=0.3.0-rc.4 <0.4.0-0`；旧 0.2.3-alpha 行按「只保留最新三版」规则移出；rc.4 行基于该版本区间内 + 离线自检，真实宿主冒烟最近一次为 0.2.2-rc.4）；更高版本需重新跑 `verify:dsh --dsh-version` 并完成宿主冒烟后才会进入矩阵。
 - **资产源边界。** 默认只校验仓内 vendored spec 与重建 fixture（`test/fixtures/anim-source/`，复现 0.14.3 `sourceSha256 24130b10…`）；私有 `desktop-games` 只在显式设置 `FAMLING_ANIM_DIR` 或 `FAMLING_REQUIRE_PRIVATE_ANIM=1` 时参与字节交叉校验，陈旧包会响亮报错而不是替换内嵌美术。当前私有源与 0.14.3 不匹配，因此默认不采用；详见 [docs/INDEPENDENT-REBUILD-2026-11-20.md](docs/INDEPENDENT-REBUILD-2026-11-20.md) 与 [test/fixtures/anim-source/README.md](test/fixtures/anim-source/README.md)。
 
 ## 开发与文档

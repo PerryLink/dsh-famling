@@ -391,8 +391,9 @@ export function checkCordisPatch(root, name) {
     const block = text.slice(insertIndex)
     const id = block.match(/^[ \t]*(?:-[ \t]*)?id:[ \t]*['\"]?([^'\"\s#]+)['\"]?[ \t]*$/m)
     const insertName = block.match(/^[ \t]*(?:-[ \t]*)?name:[ \t]*['\"]?([^'\"\s#]+)['\"]?[ \t]*$/m)
+    const expectedId = 'perrylink-' + name.replace(/^dsh-/, '')
     if (id === null) problems.push('cordis.patch.yml insert block has no id')
-    else if (id[1] !== name) problems.push('cordis.patch.yml insert id is ' + JSON.stringify(id[1]) + ', expected ' + JSON.stringify(name))
+    else if (id[1] !== expectedId) problems.push('cordis.patch.yml insert id is ' + JSON.stringify(id[1]) + ', expected ' + JSON.stringify(expectedId))
     if (insertName === null) problems.push('cordis.patch.yml insert block has no name')
     else if (insertName[1] !== name) problems.push('cordis.patch.yml insert name is ' + JSON.stringify(insertName[1]) + ', expected ' + JSON.stringify(name))
   }
