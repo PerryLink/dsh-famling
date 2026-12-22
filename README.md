@@ -14,6 +14,10 @@
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**4,481**（2026-11-14 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-14:2026-12-21/dsh-famling)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## 安装
 
 ```sh
