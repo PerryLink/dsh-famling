@@ -3,6 +3,11 @@
 > DSH compatibility and release notes for `dsh-famling`. Earlier versions are recorded by the git tags and the release evidence in `PLUGIN-MANIFEST.json`.
 
 
+
+## 0.14.6 — 2026-12-23
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 ## 0.14.5 — 2026-12-21
 
 - Maintenance release: sync the latest repository state, metadata and documentation.
