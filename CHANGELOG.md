@@ -1,8 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## 0.14.7 — 2026-12-24
+
+- Compatibility: align with DeepSeek Harness 0.4.0-alpha.1 (`dsh-v0.4.0-alpha.1`); refresh devDependencies/toolchain pins, append-only peer/engines clauses, and the five-language README verification stamps.
+
+
 > DSH compatibility and release notes for `dsh-famling`. Earlier versions are recorded by the git tags and the release evidence in `PLUGIN-MANIFEST.json`.
-
-
 
 ## 0.14.6 — 2026-12-23
 

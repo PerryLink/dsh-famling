@@ -124,7 +124,7 @@ test('0.2.3-alpha.2 is accepted by the merged engines range (DSH prerelease sema
 })
 
 test('--dsh-version outside engines.dsh fails the engine-range check', function () {
-  for (const version of ['0.4.0', '0.2.1-rc.4', '1.0.0']) {
+  for (const version of ['0.5.0', '0.2.1-rc.4', '1.0.0']) {
     const { status, report } = jsonReport(['--dsh-version', version])
     assert.equal(status, 1, version + ' should fail')
     assert.equal(report.ok, false)

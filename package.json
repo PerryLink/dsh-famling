@@ -1,6 +1,6 @@
 {
   "name": "dsh-famling",
-  "version": "0.14.6",
+  "version": "0.14.7",
   "private": false,
   "type": "module",
   "main": "index.js",
@@ -89,12 +89,13 @@
     },
     "compatibility": {
       "dshReleases": {
-        "0.3.0-rc.4": "compatible"
+        "0.3.0-rc.4": "compatible",
+        "0.4.0-alpha.1": "compatible"
       }
     }
   },
   "engines": {
     "node": ">=24.9.0 <25",
-    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
   }
 }

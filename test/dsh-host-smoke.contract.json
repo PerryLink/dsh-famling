@@ -922,17 +922,17 @@
     {
       "id": "engine.excludes-from",
       "ok": true,
-      "detail": "engines.dsh \">=0.2.1-rc.5 <0.3.0 || >=0.2.2-0 <0.3.0\" rejects dsh-v0.2.1-rc.4 (0.2.1-rc.4)"
+      "detail": "engines.dsh \">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0" rejects dsh-v0.2.1-rc.4 (0.2.1-rc.4)"
     },
     {
       "id": "engine.admits-to",
       "ok": true,
-      "detail": "engines.dsh \">=0.2.1-rc.5 <0.3.0 || >=0.2.2-0 <0.3.0\" admits dsh-v0.2.1-rc.5 (0.2.1-rc.5)"
+      "detail": "engines.dsh \">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0" admits dsh-v0.2.1-rc.5 (0.2.1-rc.5)"
     },
     {
       "id": "engine.admits-head",
       "ok": true,
-      "detail": "engines.dsh \">=0.2.1-rc.5 <0.3.0 || >=0.2.2-0 <0.3.0\" admits the booted checkout (0.2.2-rc.4)"
+      "detail": "engines.dsh \">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0" admits the booted checkout (0.2.2-rc.4)"
     },
     {
       "id": "location.slot.sidebar-footer-action-declaration",
@@ -982,7 +982,7 @@
   "plugin": {
     "name": "dsh-famling",
     "version": "0.12.0",
-    "enginesDsh": ">=0.2.1-rc.5 <0.3.0 || >=0.2.2-0 <0.3.0"
+    "enginesDsh": ">=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
   },
   "engineResults": {
     "from": {

@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "kind": "dsh-famling/plugin-manifest",
   "generatedBy": "scripts/plugin-manifest.mjs",
-  "generatedAt": "2026-12-22T16:26:44.951Z",
+  "generatedAt": "2026-12-24T13:30:08.486Z",
   "reproducible": false,
   "sourceDateEpoch": null,
   "package": {
     "name": "dsh-famling",
-    "version": "0.14.6",
+    "version": "0.14.7",
     "license": "PolyForm-Noncommercial-1.0.0"
   },
   "packed": {
     "count": 41,
-    "totalBytes": 1402070,
-    "digest": "026421668be8d9dcdc89b3dc11ba945ebb580c6fde4968cc011bbd86d395b72d",
+    "totalBytes": 1402133,
+    "digest": "43baca310ab9a9b801cec81a39bde5132f313f99bd5c996ce04e744e553c8109",
     "files": [
       {
         "path": "LICENSE",
@@ -32,8 +32,8 @@
       },
       {
         "path": "README.md",
-        "bytes": 7555,
-        "sha256": "ef981620ca793a2223ae55486ef637156afd31327698e5bcc5519c44976dc33b"
+        "bytes": 7551,
+        "sha256": "ddc27bf1685c225999d0d5765c7344aa33cfbf37291df319be8133b07beedecf"
       },
       {
         "path": "client.anims.cat.js",
@@ -58,12 +58,12 @@
       {
         "path": "client.content.js",
         "bytes": 85750,
-        "sha256": "bba7a973c56261278262495fc99cee8326ab6e1767791d62ee59a3514267a04e"
+        "sha256": "6e92c8418f675967a061a3d17da249f8db32991e7619d0b22e976fae9f3e57bc"
       },
       {
         "path": "client.js",
         "bytes": 97572,
-        "sha256": "5d17d3d002fee13250430c2de7f35e98883d9f1c9e24c5fc563246081c3cd588"
+        "sha256": "feae7fafae70fffca5a2d867aa05bc79f0bc0c2a26bdf8f3d995572b7f3d9009"
       },
       {
         "path": "client.status.js",
@@ -113,7 +113,7 @@
       {
         "path": "docs/LEGAL-NOTICE-2026-11-18.md",
         "bytes": 28846,
-        "sha256": "82208507257c939b197389f617fbadf3c5e262821f06f8d8664d2a3fb55ea5ef"
+        "sha256": "e4e5c11670c2f25b50d9fe4856ce6578ceb4fd51277ca68c6b6e634daafdafe1"
       },
       {
         "path": "docs/PET-BRIEF-0.3.0-COMPAT-2026-11-20.md",
@@ -208,17 +208,17 @@
       {
         "path": "locale/en.json",
         "bytes": 3439,
-        "sha256": "f0ba5e9ba68ec6b43f7f380a12da431c4e300c0b00a4d35e377e426f43cfc56e"
+        "sha256": "985cde5937d2088f32be9f1949db5978c853914947b9f8adbfd37b33f48eadf6"
       },
       {
         "path": "locale/zh.json",
         "bytes": 3045,
-        "sha256": "e9bf55bdd9ed236b706878e1f1a16a51262a592936bc5e415e4359e516848752"
+        "sha256": "f5bc712c68249a6eebb407c811e3df7ff535af8d591461ac47d30532667d81da"
       },
       {
         "path": "package.json",
-        "bytes": 3232,
-        "sha256": "83b1e280d2e5718fbe0d4dd212498454732ee390e10cd1ea15a1bc8cd55b5d33"
+        "bytes": 3299,
+        "sha256": "b364542a95eb17aae32bcbab7be6b823797fd6ba3c46a21451c8c4df33887ba8"
       }
     ]
   },
