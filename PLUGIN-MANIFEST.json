@@ -2,38 +2,43 @@
   "schemaVersion": 1,
   "kind": "dsh-famling/plugin-manifest",
   "generatedBy": "scripts/plugin-manifest.mjs",
-  "generatedAt": "2026-12-24T13:30:08.486Z",
+  "generatedAt": "2026-12-25T10:39:29.952Z",
   "reproducible": false,
   "sourceDateEpoch": null,
   "package": {
     "name": "dsh-famling",
     "version": "0.14.7",
-    "license": "PolyForm-Noncommercial-1.0.0"
+    "license": "Apache-2.0"
   },
   "packed": {
-    "count": 41,
-    "totalBytes": 1402133,
-    "digest": "43baca310ab9a9b801cec81a39bde5132f313f99bd5c996ce04e744e553c8109",
+    "count": 42,
+    "totalBytes": 1414817,
+    "digest": "0a6fb4106d354c999e1b9e248911429643d226d06699326f8ba170e270d4deb9",
     "files": [
       {
         "path": "LICENSE",
+        "bytes": 11350,
+        "sha256": "422450b26e5d90b56e73642f1da1aa8e363e92b07be4b8111e9677817250293a"
+      },
+      {
+        "path": "LICENSE-ART",
+        "bytes": 26109,
+        "sha256": "3dfe15d85eaf2894d69debb52c61707c4a745dcc8fb892233ed9a064cf0e8c6f"
+      },
+      {
+        "path": "LICENSE-CONTENT",
         "bytes": 4563,
         "sha256": "ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8"
       },
       {
-        "path": "LICENSE-ART",
-        "bytes": 26051,
-        "sha256": "a9eb6abdcb382ad1c46eb83ef41d02ba48f97caef94f1bc5da21d9715b462889"
-      },
-      {
         "path": "NOTICE",
-        "bytes": 663,
-        "sha256": "611267df9947434a3142c76e5616664b4a1625f8dd785a250cd8d32c2f2c9d74"
+        "bytes": 881,
+        "sha256": "76e6030b95d574141af3be59954ddebdefb229769425ecc1d91b4783a95f7dec"
       },
       {
         "path": "README.md",
-        "bytes": 7551,
-        "sha256": "ddc27bf1685c225999d0d5765c7344aa33cfbf37291df319be8133b07beedecf"
+        "bytes": 7838,
+        "sha256": "04783e625c350aa793a4b379602ed85ea123abf08d6492b47fa7ccde3b006dff"
       },
       {
         "path": "client.anims.cat.js",
@@ -112,8 +117,8 @@
       },
       {
         "path": "docs/LEGAL-NOTICE-2026-11-18.md",
-        "bytes": 28846,
-        "sha256": "e4e5c11670c2f25b50d9fe4856ce6578ceb4fd51277ca68c6b6e634daafdafe1"
+        "bytes": 29263,
+        "sha256": "75ec8c914dfa0354b205cf1ac5ea7b905eab6403594a34577ce688106cc28943"
       },
       {
         "path": "docs/PET-BRIEF-0.3.0-COMPAT-2026-11-20.md",
@@ -132,8 +137,8 @@
       },
       {
         "path": "docs/PLUGIN-PAGE.md",
-        "bytes": 2106,
-        "sha256": "76717b40288396e8d930988aea8207da265153517305ecb6c874304609b46fb4"
+        "bytes": 2321,
+        "sha256": "7c5716512c067d3a361718f877ba30777c91722fc522d442f75c13107ef55bcc"
       },
       {
         "path": "docs/PUBLIC-REPO-SYNC-2026-11-20.md",
@@ -142,8 +147,8 @@
       },
       {
         "path": "docs/RELEASE-HYGIENE.md",
-        "bytes": 25519,
-        "sha256": "aee14426ee69b7a89a416efbdb96fdeeafd2a96676a056e52c32ce3b4dc1db1c"
+        "bytes": 25653,
+        "sha256": "482129d646519f6fe1ca36386dcbd3e012f3b35788a3952ff220b806560b0b8b"
       },
       {
         "path": "docs/assets/dsh-famling-demo.gif",
@@ -217,8 +222,8 @@
       },
       {
         "path": "package.json",
-        "bytes": 3299,
-        "sha256": "b364542a95eb17aae32bcbab7be6b823797fd6ba3c46a21451c8c4df33887ba8"
+        "bytes": 3304,
+        "sha256": "4f510dce42d6bc43329ebe2e65525d90e189fb3eb81ca30602e143770e3ac8c4"
       }
     ]
   },

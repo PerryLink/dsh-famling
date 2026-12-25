@@ -374,11 +374,12 @@ Este plugin puede reconstruirse, probarse y verificarse en un checkout independi
 ## Licencia
 
 - © 2026 PerryLink. Este es un proyecto no oficial y no está afiliado a DeepSeek.
-- Código: **PolyForm Noncommercial 1.0.0** (`LICENSE`; SPDX `PolyForm-Noncommercial-1.0.0`). Source-available, **no es open source OSI**; el uso comercial requiere permiso escrito aparte.
+- Código: **Apache-2.0** (`LICENSE`; SPDX `Apache-2.0`). Código abierto, incluido el uso comercial.
+- Paquetes de contenido de rol: **PolyForm Noncommercial 1.0.0** (`LICENSE-CONTENT`; SPDX `PolyForm-Noncommercial-1.0.0`).
 - Arte: **CC BY-NC-SA 4.0** (`LICENSE-ART`; SPDX `CC-BY-NC-SA-4.0`), que cubre los fotogramas de animación de personaje incrustados en los archivos `client.anims.*.js` realmente distribuidos en este paquete y `icon.png` (pixel art de Tinglan / gata ragdoll / golden retriever, originado en `PerryLink/famling`).
-- La redistribución debe llevar `LICENSE`, `LICENSE-ART` y `NOTICE`; los requisitos de atribución, aviso de cambios y declaración de no oficialidad están en `LICENSE-ART` §3.
+- La redistribución debe llevar `LICENSE`, `LICENSE-CONTENT`, `LICENSE-ART` y `NOTICE`; los requisitos de atribución, aviso de cambios y declaración de no oficialidad están en `LICENSE-ART` §3.
 - Activos de terceros: este paquete no empaqueta arte, fuentes ni audio de terceros; el TTS/ASR del navegador, los servicios de modelos y el host DSH siguen sus propios términos (límites en `docs/LEGAL-NOTICE-2026-11-18.md`).
-- La dirección de licencia la decidió el dueño del proyecto el 2026-11-16; el texto de licencia es una declaración del proyecto (BORRADOR, no revisado por un abogado), no asesoría legal.
+- La dirección de la licencia de arte la decidió el dueño del proyecto el 2026-11-16; el código pasó a Apache-2.0 el 2026-12-25. Los textos de licencia son declaraciones del proyecto (BORRADOR, no revisados por un abogado), no asesoría legal.
 
 ## Límites
 
@@ -387,6 +388,6 @@ Este plugin puede reconstruirse, probarse y verificarse en un checkout independi
 - El mercado remoto es solo UI de marcador de posición más campos reservados: sin servidor, sin productos, sin peticiones de red. No lo trates como un mercado en vivo.
 - El bundle de rol `origami` es solo datos reservados (sin chunk de animación/activos), y la UI no ofrece "aplicar todo" para él.
 - La persona del chat del host sigue al personaje (0.8.1): la diferencia está solo en el system prompt, los límites de seguridad y la declaración de IA no cambian; cambiar de personaje solo afecta a solicitudes de chat posteriores y nunca reescribe una respuesta en curso o ya generada. La selección de modelo la siguen decidiendo la selección por defecto de DSH / el Config del plugin.
-- Los packs de animación están etiquetados como placeholder (no es arte final, no tiene licencia comercial), coherente con la licencia PolyForm Noncommercial global del plugin.
+- Los packs de animación están etiquetados como placeholder (no es arte final, no tiene licencia comercial), coherente con la licencia PolyForm Noncommercial del paquete de contenido y la licencia CC BY-NC-SA del arte.
 - No es un proyecto oficial de DeepSeek; no usa el logotipo ni el wordmark oficiales de DeepSeek.
 - El plugin no guarda datos personales; los recuentos de clics no se persisten.

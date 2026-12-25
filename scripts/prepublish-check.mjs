@@ -74,6 +74,7 @@ export const REQUIRED_PACKED = Object.freeze([
   'icon.png',
   'README.md',
   'LICENSE',
+  'LICENSE-CONTENT',
   'LICENSE-ART',
   'NOTICE',
   'docs/DETAIL.md',

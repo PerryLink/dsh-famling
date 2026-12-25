@@ -8,4 +8,4 @@
 
 **兼容与自检**：`package.json` 的 `engines.dsh` 声明支持的 DSH 版本区间，`dsh.compatibility.dshReleases` 维护最新三版兼容矩阵。离线自检一条命令：`node scripts/verify-dsh.mjs`（支持 `--json`、`--dsh-version`，退出码 0/1/2），检查清单见 [DSH-COMPATIBILITY.md](DSH-COMPATIBILITY.md)。Host 缺少 llm / schedule 能力时聊天与提醒如实降级、不伪造回复。
 
-**许可与限制**：PolyForm-Noncommercial-1.0.0。仅用于技术研究与原型验证；不得用于情感陪伴、心理治疗/医疗/法律/金融建议、未成年人亲密关系或冒充真人/官方。聊天文本会经 DSH Host 发给在 DSH 中配置的模型供应商，请勿发送密码、隐私或客户资料；美术与完整使用限制见 LICENSE-ART 与 [LEGAL-NOTICE-2026-11-18.md](LEGAL-NOTICE-2026-11-18.md)。
+**许可与限制**：代码 **Apache-2.0**；角色内容包 **PolyForm Noncommercial 1.0.0**（`LICENSE-CONTENT`）；美术 **CC BY-NC-SA 4.0**（`LICENSE-ART`）。内容包/美术与完整使用限制见 [LEGAL-NOTICE-2026-11-18.md](LEGAL-NOTICE-2026-11-18.md)；仅用于技术研究与原型验证，不得用于情感陪伴、心理治疗/医疗/法律/金融建议、未成年人亲密关系或冒充真人/官方。聊天文本会经 DSH Host 发给在 DSH 中配置的模型供应商，请勿发送密码、隐私或客户资料；美术与完整使用限制见 LICENSE-ART 与 [LEGAL-NOTICE-2026-11-18.md](LEGAL-NOTICE-2026-11-18.md)。

@@ -14,7 +14,7 @@ Status: **按用户 2026-11-16 决定，桌宠素材采用 CC BY-NC-SA 4.0；本
 - 上述素材的裁切、缩放、调色、编码与内嵌版本，以及 README / `docs/` 中随包分发的角色说明文字。
 
 **不覆盖**：
-- 插件代码（见根 `LICENSE`，PolyForm Noncommercial 1.0.0）；
+- 插件代码（见根 `LICENSE`，Apache-2.0）与角色内容包（见 `LICENSE-CONTENT`，PolyForm Noncommercial 1.0.0）；
 - `PerryLink/famling` 独立应用仓中的其他素材与代码（按该仓自身 `LICENSE` / `LICENSE-ART`）；
 - DSH 宿主、Advisers 或其他宿主服务的代码与界面；
 - 第三方字体/音频/模型（本包不打包；浏览器 TTS/ASR 由 DSH 宿主与浏览器提供，按其自身条款）；

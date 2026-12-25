@@ -34,7 +34,7 @@ import { fileURLToPath } from 'node:url'
 /** Canonical values. Keep in sync with docs/RELEASE-HYGIENE.md. */
 export const CANONICAL = Object.freeze({
   name: 'dsh-famling',
-  license: 'PolyForm-Noncommercial-1.0.0',
+  license: 'Apache-2.0',
   repository: 'git+https://github.com/PerryLink/dsh-famling.git',
   homepage: 'https://github.com/PerryLink/dsh-famling#readme',
   bugs: 'https://github.com/PerryLink/dsh-famling/issues',
@@ -58,6 +58,7 @@ const REQUIRED_PACKED = Object.freeze([
   'icon.png',
   'README.md',
   'LICENSE',
+  'LICENSE-CONTENT',
   'LICENSE-ART',
   'NOTICE',
   'docs/DETAIL.md',

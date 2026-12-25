@@ -1,11 +1,11 @@
-> **许可证商业隔离警示（PolyForm-Noncommercial 1.0.0）** — 本仓库采用非商业许可，严禁纳入任何商业或企业级元套件（perrylink-dsh-suite、dsh-next-suite、dsh-os-suite、dsh-enterprise-reference）。
+> **内容与美术许可警示** — 插件代码为 **Apache-2.0**；角色内容包仍为 **PolyForm Noncommercial 1.0.0**（[LICENSE-CONTENT](LICENSE-CONTENT)），美术素材为 **CC BY-NC-SA 4.0**（[LICENSE-ART](LICENSE-ART)）。含内容包/美术素材的分发包，在未另行取得许可前不得纳入商业或企业级元套件（perrylink-dsh-suite、dsh-next-suite、dsh-os-suite、dsh-enterprise-reference）。
 
 # dsh-famling — DSH 侧栏的像素桌宠
 
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-famling"><img alt="npm" src="https://img.shields.io/npm/v/dsh-famling?label=npm" /></a>
   <a href="https://github.com/PerryLink/dsh-famling/actions/workflows/plugin-gates.yml"><img alt="gates" src="https://github.com/PerryLink/dsh-famling/actions/workflows/plugin-gates.yml/badge.svg" /></a>
-  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue" /></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-Apache_2.0-blue" /></a>
   <a href="docs/DSH-COMPATIBILITY.md"><img alt="DSH" src="https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.5%20%3C0.4.0-2f6f6a" /></a>
 </p>
 
@@ -58,8 +58,10 @@ dsh plugin --profile web add dsh-famling
 
 ## 许可
 
-- 代码：**PolyForm Noncommercial 1.0.0**（[LICENSE](LICENSE) / [LICENSE-COMMERCIAL](LICENSE-COMMERCIAL.md)）。
+- 代码：**Apache-2.0**（[LICENSE](LICENSE)）。
+- 角色内容包：**PolyForm Noncommercial 1.0.0**（[LICENSE-CONTENT](LICENSE-CONTENT)）。
 - 美术/角色设定：**CC BY-NC-SA 4.0**（[LICENSE-ART](LICENSE-ART)）；角色名/Logo/商标不随 CC 许可授权。
+- 再分发须保留 `LICENSE`、`LICENSE-CONTENT`、`LICENSE-ART` 与 `NOTICE`。
 
 ## 已知限制
 

@@ -371,11 +371,12 @@ This plugin can be rebuilt, tested and verified in a standalone checkout **witho
 ## Licence
 
 - © 2026 PerryLink. This is an unofficial project and is not affiliated with DeepSeek.
-- Code: **PolyForm Noncommercial 1.0.0** (`LICENSE`; SPDX `PolyForm-Noncommercial-1.0.0`). Source-available, **not OSI open source**; commercial use requires separate written permission.
+- Code: **Apache-2.0** (`LICENSE`; SPDX `Apache-2.0`). Open source, including for commercial use.
+- Role content packs: **PolyForm Noncommercial 1.0.0** (`LICENSE-CONTENT`; SPDX `PolyForm-Noncommercial-1.0.0`).
 - Art: **CC BY-NC-SA 4.0** (`LICENSE-ART`; SPDX `CC-BY-NC-SA-4.0`), covering the character animation frames embedded in the `client.anims.*.js` files actually distributed in this package and `icon.png` (Tinglan / Ragdoll cat / Golden retriever pixel art, originating from `PerryLink/famling`).
-- Redistribution must carry `LICENSE`, `LICENSE-ART` and `NOTICE`; attribution, change notices and the unofficial-statement requirement are in `LICENSE-ART` §3.
+- Redistribution must carry `LICENSE`, `LICENSE-CONTENT`, `LICENSE-ART` and `NOTICE`; attribution, change notices and the unofficial-statement requirement are in `LICENSE-ART` §3.
 - Third-party assets: this package packs no third-party art, fonts or audio; browser TTS/ASR, model services and the DSH host follow their own terms (boundaries in `docs/LEGAL-NOTICE-2026-11-18.md`).
-- The licensing direction was decided by the project owner on 2026-11-16; the licence text is a project declaration (DRAFT, not reviewed by a lawyer), not legal advice.
+- The art licensing direction was decided by the project owner on 2026-11-16; code moved to Apache-2.0 on 2026-12-25. The licence texts are project declarations (DRAFT, not reviewed by a lawyer), not legal advice.
 
 ## Limits
 
@@ -384,6 +385,6 @@ This plugin can be rebuilt, tested and verified in a standalone checkout **witho
 - The remote market is placeholder UI plus reserved fields only: no server, no products, no network requests. Do not treat it as a live market.
 - The `origami` role bundle is data-reserved only (no animation/asset chunk), and the UI offers no "apply all" for it.
 - Host chat persona follows the character (0.8.1): the difference is only in the system prompt, the safety boundaries and AI statement are unchanged; switching characters only affects later chat requests and never rewrites an in-flight or already generated reply. Model selection is still decided by the DSH default model selection / plugin Config.
-- The animation packs are labelled placeholder (not final art, not commercially licensed), consistent with the plugin's overall PolyForm Noncommercial licence.
+- The animation packs are labelled placeholder (not final art, not commercially licensed), consistent with the content pack's PolyForm Noncommercial licence and the art's CC BY-NC-SA licence.
 - Not an official DeepSeek project; it uses no official DeepSeek logo or wordmark.
 - The plugin stores no personal data; click counts are not persisted.

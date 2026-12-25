@@ -15,7 +15,7 @@
 | `repository` | `{"type":"git","url":"git+https://github.com/PerryLink/dsh-famling.git"}` | 插件本仓（npm `repository` 指向的 PerryLink/dsh-famling） |
 | `homepage` | `https://github.com/PerryLink/dsh-famling#readme` | 与 `repository` 同仓；`PerryLink/famling` 是独立应用，只在 README「两个包」表里作为相关产品链接，不冒充本包主页 |
 | `bugs` | `{"url":"https://github.com/PerryLink/dsh-famling/issues"}` | 与 `repository` 同仓的 issue 地址 |
-| `license` | `PolyForm-Noncommercial-1.0.0` | 与包内 `LICENSE` 一致 |
+| `license` | `Apache-2.0` | 与包内 `LICENSE` 一致（代码）；内容包见 LICENSE-CONTENT，美术见 LICENSE-ART |
 | `private` | `false` | 这是要发布的 npm 包（不是仓库根 `private: true` 的应用包） |
 
 一致性规则（代码强制）：`repository.url` 必须是 `git+https://`（不用 ssh / `git://`）；
@@ -28,9 +28,9 @@
 
 ### 1.1 许可文件与发布面（与 `scripts/license-scan.mjs` 对应）
 
-- `license` = `PolyForm-Noncommercial-1.0.0`，与包内 `LICENSE` 标题逐字一致；`NOTICE` 携带 PolyForm 的 `Required Notice: Copyright (c) 2026 PerryLink contributors`（下游再分发必须保留该行）。
+- `license` = `Apache-2.0`，与包内 `LICENSE` 标题逐字一致（代码）；`LICENSE-CONTENT` 保留角色内容包的 PolyForm Noncommercial 1.0.0 全文，`NOTICE` 保留其 `Required Notice: Copyright (c) 2026 PerryLink contributors`（下游再分发必须保留该行）。
 - `LICENSE-ART` 覆盖本包**实际分发**的美术：`client.anims.human.js` / `client.anims.cat.js` / `client.anims.dog.js` 内嵌角色动画帧与 `icon.png`；不再把桌面仓的 `public/characters/**` 等非本包路径写成覆盖范围。
-- `files` 白名单必须覆盖 `LICENSE` / `LICENSE-ART` / `NOTICE` / `README.md` / `docs/LEGAL-NOTICE-2026-11-18.md`；`check-package.mjs` 的 `REQUIRED_PACKED` 把它们当作发布面。
+- `files` 白名单必须覆盖 `LICENSE` / `LICENSE-CONTENT` / `LICENSE-ART` / `NOTICE` / `README.md` / `docs/LEGAL-NOTICE-2026-11-18.md`；`check-package.mjs` 的 `REQUIRED_PACKED` 把它们当作发布面。
 - 第三方素材：本包不打包第三方美术/字体/音频（浏览器 TTS/ASR、模型服务与 DSH 宿主按各自条款）。
 - 已知发布面缺口：`PLUGIN-MANIFEST.json` 是发布证据工件，不在 npm tarball 内（消费方从 release evidence 获取；是否入包由 root/owner 决定）。
 
