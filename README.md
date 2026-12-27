@@ -12,11 +12,16 @@
 > **研究原型。** 汀岚 / 布偶猫 / 金毛三套 96×96 像素动画，默认零常驻按钮，右键或 Shift+F10 打开菜单。
 > 非官方项目，不关联 DeepSeek；内容/角色与 AI 资产标注见 [`DECLARATIONS`](https://github.com/PerryLink/famling/blob/main/DECLARATIONS.md) 与 [AI-PROVENANCE](https://github.com/PerryLink/famling/blob/main/AI-PROVENANCE.md)。
 
-最近一次核验：DeepSeek Harness `dsh-v0.4.0-alpha.1`（2026-12-24）。
+最近一次核验：DeepSeek Harness `dsh-v0.4.0-rc.1`（2026-12-24）。
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**4,481**（2026-11-14 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-14:2026-12-21/dsh-famling)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
+
+
+### 装完后第一句试试
+
+> 使用 dsh-famling 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## 安装
 
@@ -67,7 +72,7 @@ dsh plugin --profile web add dsh-famling
 
 - 研究原型：无签名/自动更新；DSH 侧栏形态运行在宿主内，独立桌面版见 [Famling 公开仓](https://github.com/PerryLink/famling)。
 - 内容包市场只有离线 UI 与协议，无生产服务器/支付/审核。
-- 已核验的 `dsh.compatibility.dshReleases` 矩阵当前记录 DSH 0.4.0-alpha.1（`engines.dsh` 已收紧为 `>=0.4.0-alpha.1 <0.5.0-0`；旧 0.2.3-alpha 行按「只保留最新三版」规则移出；rc.4 行基于该版本区间内 + 离线自检，真实宿主冒烟最近一次为 0.2.2-rc.4）；更高版本需重新跑 `verify:dsh --dsh-version` 并完成宿主冒烟后才会进入矩阵。
+- 已核验的 `dsh.compatibility.dshReleases` 矩阵当前记录 DSH 0.4.0-rc.1（`engines.dsh` 已收紧为 `>=0.4.0-rc.1 <0.5.0-0`；旧 0.2.3-alpha 行按「只保留最新三版」规则移出；rc.4 行基于该版本区间内 + 离线自检，真实宿主冒烟最近一次为 0.2.2-rc.4）；更高版本需重新跑 `verify:dsh --dsh-version` 并完成宿主冒烟后才会进入矩阵。
 - **资产源边界。** 默认只校验仓内 vendored spec 与重建 fixture（`test/fixtures/anim-source/`，复现 0.14.3 `sourceSha256 24130b10…`）；私有 `desktop-games` 只在显式设置 `FAMLING_ANIM_DIR` 或 `FAMLING_REQUIRE_PRIVATE_ANIM=1` 时参与字节交叉校验，陈旧包会响亮报错而不是替换内嵌美术。当前私有源与 0.14.3 不匹配，因此默认不采用；详见 [docs/INDEPENDENT-REBUILD-2026-11-20.md](docs/INDEPENDENT-REBUILD-2026-11-20.md) 与 [test/fixtures/anim-source/README.md](test/fixtures/anim-source/README.md)。
 
 ## 开发与文档
@@ -80,3 +85,7 @@ node scripts/verify-dsh.mjs --dsh-version 0.4.0-alpha.1
 ```
 
 详见：[docs/DETAIL.md](docs/DETAIL.md)（设计细节）、[docs/DSH-COMPATIBILITY.md](docs/DSH-COMPATIBILITY.md)、[docs/PLUGIN-PAGE.md](docs/PLUGIN-PAGE.md)、[docs/RELEASE-HYGIENE.md](docs/RELEASE-HYGIENE.md)、[docs/INDEPENDENT-REBUILD-2026-11-20.md](docs/INDEPENDENT-REBUILD-2026-11-20.md)、[docs/PUBLIC-REPO-SYNC-2026-11-20.md](docs/PUBLIC-REPO-SYNC-2026-11-20.md)。
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。

@@ -966,6 +966,17 @@ async function chatWithDsh(host, input, config, character) {
   const selection = resolveSelection(host.services, config)
   if (!selection) throw new Error('no-model')
   const controller = new AbortController()
+  const fiberSignal = host?.ctx?.fiber?.signal ?? host?.fiber?.signal
+  const onFiberAbort = () => {
+    if (!controller.signal.aborted) controller.abort(fiberSignal?.reason)
+  }
+  if (fiberSignal) {
+    if (fiberSignal.aborted) {
+      onFiberAbort()
+    } else {
+      fiberSignal.addEventListener('abort', onFiberAbort, { once: true })
+    }
+  }
   const timer = setTimeout(() => controller.abort(), LLM_TIMEOUT_MS)
   let reply = ''
   try {
@@ -988,6 +999,7 @@ async function chatWithDsh(host, input, config, character) {
     return { text: trimmed, selection }
   } finally {
     clearTimeout(timer)
+    if (fiberSignal) fiberSignal.removeEventListener('abort', onFiberAbort)
   }
 }
 

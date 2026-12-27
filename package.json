@@ -64,7 +64,8 @@
     "LICENSE",
     "LICENSE-CONTENT",
     "LICENSE-ART",
-    "NOTICE"
+    "NOTICE",
+    "README-en.md"
   ],
   "keywords": [
     "deepseek-harness",
@@ -72,7 +73,8 @@
     "dsh-plugin",
     "famling",
     "desktop-pet",
-    "tinglan"
+    "tinglan",
+    "perrylink"
   ],
   "dsh": {
     "manifestVersion": 1,
@@ -93,7 +95,10 @@
         "0.3.0-rc.4": "compatible",
         "0.4.0-alpha.1": "compatible"
       }
-    }
+    },
+    "capabilities": [
+      "tools:register"
+    ]
   },
   "engines": {
     "node": ">=24.9.0 <25",
