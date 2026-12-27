@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "dsh-famling/plugin-manifest",
   "generatedBy": "scripts/plugin-manifest.mjs",
-  "generatedAt": "2026-12-27T08:20:36.112Z",
+  "generatedAt": "2026-12-27T12:27:09.714Z",
   "reproducible": false,
   "sourceDateEpoch": null,
   "package": {
@@ -12,8 +12,8 @@
   },
   "packed": {
     "count": 43,
-    "totalBytes": 1418196,
-    "digest": "9916855bcff5bf8bfbeefe12bf5a4fa866706c73d63b795cd4bce4a285e1188f",
+    "totalBytes": 1418271,
+    "digest": "a096b28f8a1eff84ab9781484184e060bbea97c9dca56527c8ae09c68c66c329",
     "files": [
       {
         "path": "LICENSE",
@@ -37,8 +37,8 @@
       },
       {
         "path": "README-en.md",
-        "bytes": 2443,
-        "sha256": "07ad901310a8b4312c2802aa1e47d9ffd1c5da10a59e743b8afdc5a2ba0c748f"
+        "bytes": 2469,
+        "sha256": "5d08d976491b957d7ef9ca61bd66636c94ef5750c702e683c74e82527f937b74"
       },
       {
         "path": "README.md",
@@ -227,8 +227,8 @@
       },
       {
         "path": "package.json",
-        "bytes": 3393,
-        "sha256": "bce09b4473237d1d4babdb36fd4fbb54160c4173a2db3521fb2e094636f345e1"
+        "bytes": 3442,
+        "sha256": "de41f0521cc541c1c8623f5d8e1704f954577053e35c2371315a6a26fcf54927"
       }
     ]
   },
