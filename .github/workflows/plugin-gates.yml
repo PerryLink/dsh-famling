@@ -25,7 +25,7 @@ jobs:
       - name: check:fast
         run: node scripts/check-fast.mjs
       - name: verify-dsh with a declared host version
-        run: node scripts/verify-dsh.mjs --dsh-version 0.2.3-alpha.2
+        run: node scripts/verify-dsh.mjs --dsh-version 0.4.0-rc.1
 
   release-gate:
     name: release gates
