@@ -452,6 +452,7 @@ function trackHostState(ctx) {
   try {
     const onStatus = (payload) => {
       try {
+        if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
         const status = payload && payload.status
         if (status !== 'running' && status !== 'idle') return
         const before = tracker.running
@@ -471,6 +472,7 @@ function trackHostState(ctx) {
       } catch {}
     }
     const onError = (payload) => {
+      if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return
       try { tracker.lastError = { kind: hostStateErrorKind(payload && payload.error), at: Date.now() } } catch {}
     }
     const offStatus = ctx.on('agent/status', onStatus)
@@ -491,6 +493,7 @@ function trackHostState(ctx) {
   // caller unchanged and still settles the counter.
   try {
     const onApproval = (request, next) => {
+      if (ctx?.fiber?.isDisposed || ctx?.fiber?.signal?.aborted) return next()
       try { hostApprovalBegin(tracker, Date.now()) } catch {}
       let result
       try {
@@ -1135,6 +1138,8 @@ async function handleBridge(ctx, request, config) {
  *   model in DSH never leaves pet chat on a frozen literal.
  */
 export function apply(ctx, config) {
+  const fiber = ctx?.fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   configSelection(config) // fail fast on a half-configured override
   // Coarse Agent lifecycle subscription: an optional Host API that never blocks
   // activation (a Host without it degrades to available:false on `state`).

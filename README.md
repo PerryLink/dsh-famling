@@ -21,7 +21,7 @@
 
 ### 装完后第一句试试
 
-> 使用 dsh-famling 对当前工作区执行一次快速检查并输出结构化摘要。
+> 右键侧栏桌宠、点击「⋯」或按 Shift+F10 打开菜单，体验「聊两句 / 一起工作专注模式 / 内容与角色 / 设置」。
 
 ## 安装
 
@@ -29,7 +29,7 @@
 dsh plugin --profile web add dsh-famling
 ```
 
-在 DSH 侧栏账号区下方显示 72px 桌宠。声明的兼容范围（`package.json#engines.dsh`）为 `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`；已核验的逐版本兼容矩阵见 [docs/DSH-COMPATIBILITY.md](docs/DSH-COMPATIBILITY.md)。
+在 DSH 侧栏账号区下方显示 72px 桌宠。声明的兼容范围（`package.json#engines.dsh`）为 `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式，Node `^24.22.3 || >=26.13.1`）；已核验的逐版本兼容矩阵见 [docs/DSH-COMPATIBILITY.md](docs/DSH-COMPATIBILITY.md)。
 
 ## 使用
 

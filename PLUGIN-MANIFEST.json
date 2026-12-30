@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "kind": "dsh-famling/plugin-manifest",
   "generatedBy": "scripts/plugin-manifest.mjs",
-  "generatedAt": "2026-12-27T12:27:09.714Z",
+  "generatedAt": "2026-12-30T06:49:08.325Z",
   "reproducible": false,
   "sourceDateEpoch": null,
   "package": {
@@ -12,8 +12,8 @@
   },
   "packed": {
     "count": 43,
-    "totalBytes": 1418271,
-    "digest": "a096b28f8a1eff84ab9781484184e060bbea97c9dca56527c8ae09c68c66c329",
+    "totalBytes": 1418686,
+    "digest": "3986b0bb64bcf89bb12b53dcf229ae9b83dca4e07f519565d2508d37d3a92c45",
     "files": [
       {
         "path": "LICENSE",
@@ -42,8 +42,8 @@
       },
       {
         "path": "README.md",
-        "bytes": 8260,
-        "sha256": "3c4a6f0fe2ec0a4b0a733ada39fb563f8d2d54a0869dbfb95d3d255a7033594a"
+        "bytes": 8369,
+        "sha256": "262b9424ef6616f0c4a8b087650343848e2b225f69befef4de8a4a0710829340"
       },
       {
         "path": "client.anims.cat.js",
@@ -212,8 +212,8 @@
       },
       {
         "path": "index.js",
-        "bytes": 55251,
-        "sha256": "406afa896a1dc31c901bda303a5b7e963c578ceaaffd388ea76f85cdd1031346"
+        "bytes": 55561,
+        "sha256": "e2c8d8ee180a40fae75df658892be220aa0363e4302760e8e19d22233a65309d"
       },
       {
         "path": "locale/en.json",
@@ -227,8 +227,8 @@
       },
       {
         "path": "package.json",
-        "bytes": 3442,
-        "sha256": "de41f0521cc541c1c8623f5d8e1704f954577053e35c2371315a6a26fcf54927"
+        "bytes": 3438,
+        "sha256": "a6af7ebd7535d4a8ab6ab1d54d3d1b2b2e6893a1bb4ef67f8ede24ca8d5b97d1"
       }
     ]
   },
